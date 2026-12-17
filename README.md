@@ -18,13 +18,10 @@ func TestMe(t *testing.T) {
     testarossa.HTMLMatch(t, html, "DIV.banner", "^World$")
 
     droids := 1234
-    testarossa.FailIf(t, droids != 0, "These are not the droids you are looking for")
-    
-    err = errors.New("This is really bad")
-    testarossa.FatalIfError(t, err)
+    testarossa.Must(t, testarossa.Zero(t, droids, "These are not the droids you are looking for")) // Stops the test if the assertion fails
 
     db, err := openDatabase()
-    testarossa.Must(t, testarossa.NoError(t, err)) // Stops the test if the assertion fails
+    testarossa.MustNoError(t, err) // Stops the test if err is not nil
 }
 ```
 
@@ -47,7 +44,8 @@ func TestMe(t *testing.T) {
     assert.HTMLMatch(html, "DIV.banner", "^World$")
 
     db, err := openDatabase()
-    assert.Must(assert.NoError(err)) // Stops the test if the assertion fails
+    assert.MustNoError(err)        // Stops the test if err is not nil
+    assert.Must(assert.NotNil(db)) // Stops the test if the assertion fails
 }
 ```
 

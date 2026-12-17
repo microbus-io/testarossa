@@ -89,3 +89,17 @@ func Test_Must(t *testing.T) {
 		t.FailNow()
 	}
 }
+
+func Test_MustNoError(t *testing.T) {
+	mt := &MockTestingT{}
+
+	MustNoError(mt, nil)
+	if mt.stopped || mt.Failed() {
+		t.FailNow()
+	}
+
+	MustNoError(mt, errors.New("This is really bad"))
+	if !mt.stopped || mt.Passed() {
+		t.FailNow()
+	}
+}

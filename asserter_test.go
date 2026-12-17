@@ -138,3 +138,18 @@ func TestAsserter_Must(t *testing.T) {
 		t.FailNow()
 	}
 }
+
+func TestAsserter_MustNoError(t *testing.T) {
+	mt := &MockTestingT{}
+	tt := For(mt)
+
+	tt.MustNoError(nil)
+	if mt.stopped || mt.Failed() {
+		t.FailNow()
+	}
+
+	tt.MustNoError(errors.New("bad"))
+	if !mt.stopped || mt.Passed() {
+		t.FailNow()
+	}
+}

@@ -33,6 +33,16 @@ func (tt *Asserter) Must(ok bool) {
 	Must(tt.t, ok)
 }
 
+// MustNoError fails the test and stops it immediately if err is not nil. It is a shortcut to:
+//
+//	assert.Must(assert.NoError(err))
+//
+// For other assertions, wrap them in Must.
+// Like t.FailNow, MustNoError must be called from the goroutine running the test.
+func (tt *Asserter) MustNoError(err error, args ...any) {
+	MustNoError(tt.t, err, args...)
+}
+
 // Error fails the test if err is nil.
 func (tt *Asserter) Error(err error, args ...any) bool {
 	return Error(tt.t, err, args...)

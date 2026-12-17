@@ -70,6 +70,8 @@ func FailIfError(t TestingT, err error, args ...any) bool {
 }
 
 // FatalIf fails the test and stops further execution if the condition is met.
+//
+// Consider using MustNoError for errors, or Must to wrap any other assertion.
 func FatalIf(t TestingT, condition bool, args ...any) bool {
 	if condition {
 		FailIf(t, condition, args...)
@@ -79,6 +81,8 @@ func FatalIf(t TestingT, condition bool, args ...any) bool {
 }
 
 // FatalIfError is a shortcut to FatalIf(t, err != nil, append([]any{err}, args...)...) .
+//
+// Consider using MustNoError instead.
 func FatalIfError(t TestingT, err error, args ...any) bool {
 	return FatalIf(t, err != nil, append([]any{err}, args...)...)
 }
@@ -92,6 +96,16 @@ func Must(t TestingT, ok bool) {
 	if !ok {
 		t.FailNow()
 	}
+}
+
+// MustNoError fails the test and stops it immediately if err is not nil. It is a shortcut to:
+//
+//	testarossa.Must(t, testarossa.NoError(t, err))
+//
+// For other assertions, wrap them in Must.
+// Like t.FailNow, MustNoError must be called from the goroutine running the test.
+func MustNoError(t TestingT, err error, args ...any) {
+	Must(t, NoError(t, err, args...))
 }
 
 func stackTrace() (stackTrace string) {
